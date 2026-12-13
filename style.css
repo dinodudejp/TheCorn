@@ -99,6 +99,21 @@ h1 {
   background: #fff0f5;
 }
 
+.btn-save {
+  background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+  color: white;
+  box-shadow: 0 6px 18px rgba(255, 77, 109, 0.35);
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
 .site-select {
   margin-top: 14px;
   display: flex;
@@ -124,6 +139,7 @@ h1 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 20px;
+  margin-bottom: 20px;
 }
 
 @media (min-width: 900px) {
@@ -176,6 +192,7 @@ h1 {
   text-align: center;
   padding: 20px;
   font-size: 1.05rem;
+  line-height: 1.5;
 }
 
 .embed-row {
@@ -195,12 +212,94 @@ h1 {
   outline: none;
 }
 
+#results-wrapper {
+  position: relative;
+}
+
 #results-frame {
   width: 100%;
   height: 520px;
   border: none;
   border-radius: 12px;
   background: #ffffff;
+}
+
+.embed-blocked {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 10, 16, 0.92);
+  color: #ffb6c1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  text-align: center;
+  padding: 20px;
+  gap: 16px;
+}
+
+.embed-blocked.hidden {
+  display: none;
+}
+
+/* ===== Saved Videos ===== */
+.saved-panel {
+  margin-top: 10px;
+}
+
+.saved-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.saved-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.saved-item {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #ffc0cb;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.saved-item .title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #d6336c;
+  word-break: break-word;
+}
+
+.saved-item .actions {
+  display: flex;
+  gap: 8px;
+}
+
+.saved-item .actions button {
+  flex: 1;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  border-radius: 30px;
+}
+
+.btn-play {
+  background: linear-gradient(135deg, #ff6b9d, #d6336c);
+  color: white;
+  border: none;
+}
+
+.btn-delete {
+  background: white;
+  color: #d6336c;
+  border: 1px solid #ffb6c1;
 }
 
 .note {

@@ -10,9 +10,10 @@
   <div class="container">
     <header>
       <h1>Pink Tube</h1>
-      <p class="subtitle">Search & watch adult videos without leaving the page</p>
+      <p class="subtitle">Search, watch & save adult videos</p>
     </header>
 
+    <!-- Search -->
     <div class="search-area">
       <form class="search-row" id="searchForm">
         <input 
@@ -36,12 +37,16 @@
     </div>
 
     <div class="main-grid">
+      <!-- Player -->
       <div class="panel">
         <h2>In-page Player</h2>
         <div id="player-container">
           <div class="player-placeholder" id="placeholder">
-            Paste a video URL or embed code below<br>
-            or open a video and copy its embed code
+            <strong>How to watch here:</strong><br><br>
+            1. Search and open a video<br>
+            2. Click <strong>Share → Embed</strong><br>
+            3. Copy the iframe code<br>
+            4. Paste it below and click Load
           </div>
         </div>
 
@@ -49,26 +54,46 @@
           <input 
             type="text" 
             id="embedInput" 
-            placeholder="Paste video page URL or iframe embed code here..."
+            placeholder="Paste the full &lt;iframe&gt; embed code here..."
           >
           <button type="button" class="btn btn-primary" id="loadEmbedBtn">Load in player</button>
+          <button type="button" class="btn btn-save" id="saveBtn">Save Video</button>
         </div>
         <p class="note">
-          Tip: On tube sites go to a video → Share / Embed → copy the iframe code → paste above.
+          Paste the official embed code to watch and save videos inside the page.
         </p>
       </div>
 
+      <!-- Results -->
       <div class="panel">
         <h2>Search Results</h2>
-        <iframe id="results-frame" src="about:blank" title="Search results" allowfullscreen></iframe>
+        <div id="results-wrapper">
+          <iframe id="results-frame" src="about:blank" title="Search results" allowfullscreen></iframe>
+          <div id="embed-blocked" class="embed-blocked hidden">
+            <p>This site is blocking the embed.</p>
+            <button class="btn btn-primary" id="forceOpen">Open results in new tab</button>
+          </div>
+        </div>
         <p class="note">
-          Some sites block embedding (blank frame). Use “Open in new tab” or paste the embed code into the player.
+          If the frame stays blank, use “Open in new tab” or paste the embed code.
         </p>
       </div>
     </div>
 
+    <!-- Saved Videos Section -->
+    <div class="panel saved-panel">
+      <div class="saved-header">
+        <h2>Saved Videos</h2>
+        <button class="btn btn-secondary btn-small" id="clearAllBtn">Clear All</button>
+      </div>
+      <div id="savedList" class="saved-list">
+        <!-- Saved videos will appear here -->
+      </div>
+      <p class="note" id="noSavedMsg">No saved videos yet. Load a video and click “Save Video”.</p>
+    </div>
+
     <footer>
-      Static page · Works on GitHub Pages · No backend required
+      Videos are saved in your browser (localStorage) · Works offline after first load
     </footer>
   </div>
 

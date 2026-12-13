@@ -8,11 +8,10 @@ body {
   min-height: 100vh;
   background-color: #ff9a9e;
   background-image:
-    /* Soft abstract genital shapes pattern */
-    url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d6336c' fill-opacity='0.07'%3E%3C!-- Vagina-inspired shape --%3E%3Cellipse cx='45' cy='50' rx='18' ry='28'/%3E%3Cellipse cx='45' cy='50' rx='8' ry='16' fill='%23ff9a9e' fill-opacity='0.4'/%3E%3C!-- Penis-inspired shape --%3E%3Cpath d='M120 30 Q130 30 132 55 Q133 75 128 95 Q125 110 120 115 Q115 110 112 95 Q107 75 108 55 Q110 30 120 30 Z'/%3E%3Ccircle cx='120' cy='28' r='9'/%3E%3C!-- Second smaller set --%3E%3Cellipse cx='140' cy='140' rx='14' ry='22'/%3E%3Cellipse cx='140' cy='140' rx='6' ry='12' fill='%23ff9a9e' fill-opacity='0.4'/%3E%3Cpath d='M40 120 Q48 120 49 140 Q50 155 46 168 Q44 175 40 178 Q36 175 34 168 Q30 155 31 140 Q32 120 40 120 Z'/%3E%3Ccircle cx='40' cy='118' r='7'/%3E%3C/g%3E%3C/svg%3E"),
-    /* Main pink gradient */
+    /* Clearer genital shapes pattern */
+    url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c2255c' fill-opacity='0.18'%3E%3C!-- Vagina shape --%3E%3Cellipse cx='50' cy='55' rx='22' ry='34'/%3E%3Cellipse cx='50' cy='55' rx='9' ry='18' fill='%23ffb3c1' fill-opacity='0.6'/%3E%3C!-- Penis shape --%3E%3Cpath d='M145 35 Q158 35 160 65 Q162 95 155 120 Q150 140 145 148 Q140 140 135 120 Q128 95 130 65 Q132 35 145 35 Z'/%3E%3Ccircle cx='145' cy='32' r='12'/%3E%3C!-- Second vagina --%3E%3Cellipse cx='155' cy='155' rx='18' ry='28'/%3E%3Cellipse cx='155' cy='155' rx='7' ry='14' fill='%23ffb3c1' fill-opacity='0.6'/%3E%3C!-- Second penis --%3E%3Cpath d='M45 130 Q55 130 57 155 Q58 175 53 190 Q50 198 45 200 Q40 198 37 190 Q32 175 33 155 Q35 130 45 130 Z'/%3E%3Ccircle cx='45' cy='127' r='10'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(160deg, #ff9a9e 0%, #fecfef 45%, #fad0c4 100%);
-  background-size: 180px 180px, cover;
+  background-size: 200px 200px, cover;
   background-repeat: repeat, no-repeat;
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   color: #4a1c2f;
@@ -44,7 +43,7 @@ h1 {
 }
 
 .search-area {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: 20px;
@@ -158,7 +157,7 @@ h1 {
 }
 
 .panel {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-radius: 18px;
@@ -271,7 +270,7 @@ h1 {
 }
 
 .saved-item {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid #ffc0cb;
   border-radius: 14px;
   padding: 12px 14px;

@@ -4,229 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pink Tube Search</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      background: linear-gradient(160deg, #ff9a9e 0%, #fecfef 45%, #fad0c4 100%);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #4a1c2f;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    h1 {
-      font-size: 2.6rem;
-      color: #d6336c;
-      text-shadow: 0 3px 12px rgba(214, 51, 108, 0.25);
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      opacity: 0.85;
-      font-size: 1.1rem;
-    }
-
-    /* Search bar */
-    .search-area {
-      background: rgba(255, 255, 255, 0.75);
-      backdrop-filter: blur(12px);
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 12px 35px rgba(214, 51, 108, 0.2);
-      border: 1px solid rgba(255, 182, 193, 0.5);
-      margin-bottom: 22px;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .search-row input[type="text"] {
-      flex: 1;
-      min-width: 220px;
-      padding: 15px 22px;
-      border: none;
-      border-radius: 50px;
-      font-size: 1.1rem;
-      background: white;
-      color: #4a1c2f;
-      outline: none;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-    }
-
-    .search-row input::placeholder {
-      color: #c77a92;
-    }
-
-    .btn {
-      padding: 15px 26px;
-      border: none;
-      border-radius: 50px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ff6b9d, #d6336c);
-      color: white;
-      box-shadow: 0 6px 18px rgba(214, 51, 108, 0.35);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 22px rgba(214, 51, 108, 0.45);
-    }
-
-    .btn-secondary {
-      background: white;
-      color: #d6336c;
-      border: 2px solid #ffb6c1;
-    }
-
-    .btn-secondary:hover {
-      background: #fff0f5;
-    }
-
-    .site-select {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      font-size: 0.95rem;
-    }
-
-    .site-select label {
-      cursor: pointer;
-      background: rgba(255,255,255,0.7);
-      padding: 6px 14px;
-      border-radius: 30px;
-      border: 1px solid #ffc0cb;
-    }
-
-    .site-select input {
-      margin-right: 5px;
-    }
-
-    /* Player + Results layout */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1.4fr 1fr;
-      }
-    }
-
-    .panel {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(10px);
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 10px 30px rgba(214, 51, 108, 0.15);
-      border: 1px solid rgba(255, 182, 193, 0.45);
-    }
-
-    .panel h2 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-      color: #d6336c;
-    }
-
-    /* Video player area */
-    #player-container {
-      position: relative;
-      width: 100%;
-      background: #1a0a10;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 16 / 9;
-    }
-
-    #player-container iframe,
-    #player-container video {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-
-    .player-placeholder {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #ffb6c1;
-      text-align: center;
-      padding: 20px;
-      font-size: 1.05rem;
-    }
-
-    /* Embed / URL input */
-    .embed-row {
-      margin-top: 14px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .embed-row input {
-      flex: 1;
-      min-width: 180px;
-      padding: 12px 16px;
-      border-radius: 40px;
-      border: 1px solid #ffb6c1;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    /* Results iframe */
-    #results-frame {
-      width: 100%;
-      height: 520px;
-      border: none;
-      border-radius: 12px;
-      background: #fff;
-    }
-
-    .note {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      opacity: 0.8;
-      line-height: 1.4;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 30px;
-      font-size: 0.85rem;
-      opacity: 0.7;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
@@ -237,7 +15,7 @@
 
     <!-- Search -->
     <div class="search-area">
-      <form class="search-row" onsubmit="doSearch(event)">
+      <form class="search-row" id="searchForm">
         <input 
           type="text" 
           id="query" 
@@ -246,7 +24,7 @@
           required
         >
         <button type="submit" class="btn btn-primary">Search</button>
-        <button type="button" class="btn btn-secondary" onclick="openInNewTab()">Open in new tab</button>
+        <button type="button" class="btn btn-secondary" id="openNewTab">Open in new tab</button>
       </form>
 
       <div class="site-select">
@@ -275,7 +53,7 @@
             id="embedInput" 
             placeholder="Paste video page URL or &lt;iframe&gt; embed code here..."
           >
-          <button class="btn btn-primary" onclick="loadEmbed()">Load in player</button>
+          <button class="btn btn-primary" id="loadEmbedBtn">Load in player</button>
         </div>
         <p class="note">
           Tip: On most tube sites, open a video → click Share / Embed → copy the iframe code → paste it above.
@@ -298,109 +76,6 @@
     </footer>
   </div>
 
-  <script>
-    function getSelectedSite() {
-      return document.querySelector('input[name="site"]:checked').value;
-    }
-
-    function buildSearchUrl(query) {
-      const q = encodeURIComponent(query.trim());
-      const site = getSelectedSite();
-
-      switch (site) {
-        case 'pornhub':
-          return `https://www.pornhub.com/video/search?search=${q}`;
-        case 'xvideos':
-          return `https://www.xvideos.com/?k=${q}`;
-        case 'xnxx':
-          return `https://www.xnxx.com/search/${q}`;
-        case 'google':
-          return `https://www.google.com/search?q=${q}+porn+video&tbm=vid`;
-        default:
-          return `https://www.pornhub.com/video/search?search=${q}`;
-      }
-    }
-
-    function doSearch(e) {
-      e.preventDefault();
-      const query = document.getElementById('query').value.trim();
-      if (!query) return;
-
-      const url = buildSearchUrl(query);
-      const frame = document.getElementById('results-frame');
-      frame.src = url;
-    }
-
-    function openInNewTab() {
-      const query = document.getElementById('query').value.trim();
-      if (!query) {
-        alert('Type something to search first');
-        return;
-      }
-      window.open(buildSearchUrl(query), '_blank');
-    }
-
-    function loadEmbed() {
-      const input = document.getElementById('embedInput').value.trim();
-      const container = document.getElementById('player-container');
-      const placeholder = document.getElementById('placeholder');
-
-      if (!input) {
-        alert('Paste a URL or embed code first');
-        return;
-      }
-
-      // Clear previous content
-      container.innerHTML = '';
-
-      // Case 1: full iframe embed code
-      if (input.toLowerCase().includes('<iframe')) {
-        container.innerHTML = input;
-        // Make sure the iframe fills the container
-        const iframe = container.querySelector('iframe');
-        if (iframe) {
-          iframe.style.width = '100%';
-          iframe.style.height = '100%';
-          iframe.removeAttribute('width');
-          iframe.removeAttribute('height');
-        }
-        return;
-      }
-
-      // Case 2: plain URL – try to turn common tube URLs into embeds
-      let embedUrl = null;
-
-      // Pornhub
-      if (input.includes('pornhub.com') && input.includes('viewkey=')) {
-        const key = input.match(/viewkey=([a-zA-Z0-9]+)/)?.[1];
-        if (key) embedUrl = `https://www.pornhub.com/embed/${key}`;
-      }
-      // XVideos
-      else if (input.includes('xvideos.com/video')) {
-        // XVideos embed format is limited; fall back to direct page in iframe
-        embedUrl = input;
-      }
-      // Generic fallback – just put the URL in an iframe
-      else {
-        embedUrl = input;
-      }
-
-      if (embedUrl) {
-        const iframe = document.createElement('iframe');
-        iframe.src = embedUrl;
-        iframe.allowFullscreen = true;
-        iframe.allow = 'autoplay; fullscreen';
-        container.appendChild(iframe);
-      } else {
-        container.appendChild(placeholder);
-        placeholder.textContent = 'Could not create embed from that URL';
-      }
-    }
-
-    // Allow Enter key on the embed input
-    document.getElementById('embedInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') loadEmbed();
-    });
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>

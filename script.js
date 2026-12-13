@@ -56,51 +56,71 @@ function forceOpen() {
 }
 
 function loadEmbed(code = null) {
-  const input = code || document.getElementById("embedInput").value.trim();
+  let input = (code || document.getElementById("embedInput").value).trim();
   const container = document.getElementById("player-container");
 
   if (!input) {
-    alert("Paste the full iframe embed code first");
+    alert("Please paste a full iframe embed code first");
     return;
   }
 
+  // Clean up common problems
+  input = input.replace(/\\"/g, '"').replace(/\\'/g, "'");
+
   container.innerHTML = "";
 
+  // Case 1: Full iframe code
   if (input.toLowerCase().includes("<iframe")) {
+    // Extract just the iframe tag if extra text was copied
+    const match = input.match(/<iframe[\s\S]*?<\/iframe>/i);
+    if (match) {
+      input = match[0];
+    }
+
     container.innerHTML = input;
+
     const iframe = container.querySelector("iframe");
     if (iframe) {
       iframe.style.width = "100%";
       iframe.style.height = "100%";
       iframe.removeAttribute("width");
       iframe.removeAttribute("height");
+      iframe.setAttribute("allowfullscreen", "true");
+      iframe.setAttribute("allow", "autoplay; fullscreen; encrypted-media");
     }
-    // Keep the input filled so user can still save it
+
+    // Keep the cleaned code in the input
     if (!code) {
       document.getElementById("embedInput").value = input;
     }
-  } else {
-    let embedUrl = null;
-    if (input.includes("pornhub.com") && input.includes("viewkey=")) {
-      const match = input.match(/viewkey=([a-zA-Z0-9]+)/);
-      if (match) {
-        embedUrl = `https://www.pornhub.com/embed/${match[1]}`;
-      }
-    }
+    return;
+  }
 
-    if (embedUrl) {
+  // Case 2: Try to turn a normal Pornhub link into an embed
+  if (input.includes("pornhub.com") && input.includes("viewkey=")) {
+    const match = input.match(/viewkey=([a-zA-Z0-9]+)/);
+    if (match) {
+      const embedUrl = `https://www.pornhub.com/embed/${match[1]}`;
       const iframe = document.createElement("iframe");
       iframe.src = embedUrl;
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
       iframe.allowFullscreen = true;
-      iframe.setAttribute("allow", "autoplay; fullscreen");
+      iframe.setAttribute("allow", "autoplay; fullscreen; encrypted-media");
       container.appendChild(iframe);
-    } else {
-      container.innerHTML = `
-        <div class="player-placeholder">
-          Please paste the full &lt;iframe&gt; embed code
-        </div>`;
+      return;
     }
   }
+
+  // Failed
+  container.innerHTML = `
+    <div class="player-placeholder">
+      <strong>Could not load video</strong><br><br>
+      Most sites block embeds.<br>
+      Please copy the full <code>&lt;iframe&gt;</code> embed code<br>
+      from the video’s Share → Embed button.
+    </div>
+  `;
 }
 
 // ========== SAVE / LOAD ==========
@@ -126,7 +146,7 @@ function saveCurrentVideo() {
   }
 
   const title = prompt("Give this video a name:", "Saved Video " + (getSavedVideos().length + 1));
-  if (title === null) return; // user cancelled
+  if (title === null) return;
 
   const videos = getSavedVideos();
   videos.unshift({
@@ -184,7 +204,6 @@ function playSaved(id) {
   if (video) {
     document.getElementById("embedInput").value = video.code;
     loadEmbed(video.code);
-    // Scroll to player
     document.getElementById("player-container").scrollIntoView({ behavior: "smooth" });
   }
 }

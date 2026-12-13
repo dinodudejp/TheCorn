@@ -13,14 +13,13 @@
       <p class="subtitle">Search & watch adult videos without leaving the page</p>
     </header>
 
-    <!-- Search -->
     <div class="search-area">
       <form class="search-row" id="searchForm">
         <input 
           type="text" 
           id="query" 
           placeholder="Search for videos... (e.g. lesbian, amateur, creampie)" 
-          autofocus
+          autofocus 
           required
         >
         <button type="submit" class="btn btn-primary">Search</button>
@@ -37,13 +36,12 @@
     </div>
 
     <div class="main-grid">
-      <!-- Left: Player -->
       <div class="panel">
         <h2>In-page Player</h2>
         <div id="player-container">
           <div class="player-placeholder" id="placeholder">
             Paste a video URL or embed code below<br>
-            or click a video from the search results
+            or open a video and copy its embed code
           </div>
         </div>
 
@@ -51,22 +49,20 @@
           <input 
             type="text" 
             id="embedInput" 
-            placeholder="Paste video page URL or &lt;iframe&gt; embed code here..."
+            placeholder="Paste video page URL or iframe embed code here..."
           >
-          <button class="btn btn-primary" id="loadEmbedBtn">Load in player</button>
+          <button type="button" class="btn btn-primary" id="loadEmbedBtn">Load in player</button>
         </div>
         <p class="note">
-          Tip: On most tube sites, open a video → click Share / Embed → copy the iframe code → paste it above.
+          Tip: On tube sites go to a video → Share / Embed → copy the iframe code → paste above.
         </p>
       </div>
 
-      <!-- Right: Search results -->
       <div class="panel">
         <h2>Search Results</h2>
-        <iframe id="results-frame" src="about:blank" allowfullscreen></iframe>
+        <iframe id="results-frame" src="about:blank" title="Search results" allowfullscreen></iframe>
         <p class="note">
-          Some sites block being embedded (you'll see a blank frame).  
-          Use “Open in new tab” or copy the embed code into the player on the left.
+          Some sites block embedding (blank frame). Use “Open in new tab” or paste the embed code into the player.
         </p>
       </div>
     </div>

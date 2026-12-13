@@ -1,3 +1,5 @@
+const STORAGE_KEY = "pinkTubeSavedVideos";
+
 function getSelectedSite() {
   return document.querySelector('input[name="site"]:checked').value;
 }
@@ -7,13 +9,13 @@ function buildSearchUrl(query) {
   const site = getSelectedSite();
 
   switch (site) {
-    case 'pornhub':
+    case "pornhub":
       return `https://www.pornhub.com/video/search?search=${q}`;
-    case 'xvideos':
+    case "xvideos":
       return `https://www.xvideos.com/?k=${q}`;
-    case 'xnxx':
+    case "xnxx":
       return `https://www.xnxx.com/search/${q}`;
-    case 'google':
+    case "google":
       return `https://www.google.com/search?q=${q}+porn+video&tbm=vid`;
     default:
       return `https://www.pornhub.com/video/search?search=${q}`;
@@ -22,80 +24,188 @@ function buildSearchUrl(query) {
 
 function doSearch(e) {
   e.preventDefault();
-  const query = document.getElementById('query').value.trim();
+  const query = document.getElementById("query").value.trim();
   if (!query) return;
 
   const url = buildSearchUrl(query);
-  document.getElementById('results-frame').src = url;
+  const frame = document.getElementById("results-frame");
+  const blocked = document.getElementById("embed-blocked");
+
+  blocked.classList.add("hidden");
+  frame.src = url;
+
+  setTimeout(() => {
+    blocked.classList.remove("hidden");
+  }, 1800);
 }
 
 function openInNewTab() {
-  const query = document.getElementById('query').value.trim();
+  const query = document.getElementById("query").value.trim();
   if (!query) {
-    alert('Type something to search first');
+    alert("Type something to search first");
     return;
   }
-  window.open(buildSearchUrl(query), '_blank');
+  window.open(buildSearchUrl(query), "_blank");
 }
 
-function loadEmbed() {
-  const input = document.getElementById('embedInput').value.trim();
-  const container = document.getElementById('player-container');
+function forceOpen() {
+  const query = document.getElementById("query").value.trim();
+  if (query) {
+    window.open(buildSearchUrl(query), "_blank");
+  }
+}
+
+function loadEmbed(code = null) {
+  const input = code || document.getElementById("embedInput").value.trim();
+  const container = document.getElementById("player-container");
 
   if (!input) {
-    alert('Paste a URL or embed code first');
+    alert("Paste the full iframe embed code first");
     return;
   }
 
-  // Clear previous content
-  container.innerHTML = '';
+  container.innerHTML = "";
 
-  // Case 1: full iframe embed code
-  if (input.toLowerCase().includes('<iframe')) {
+  if (input.toLowerCase().includes("<iframe")) {
     container.innerHTML = input;
-    const iframe = container.querySelector('iframe');
+    const iframe = container.querySelector("iframe");
     if (iframe) {
-      iframe.style.width = '100%';
-      iframe.style.height = '100%';
-      iframe.removeAttribute('width');
-      iframe.removeAttribute('height');
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+      iframe.removeAttribute("width");
+      iframe.removeAttribute("height");
     }
+    // Keep the input filled so user can still save it
+    if (!code) {
+      document.getElementById("embedInput").value = input;
+    }
+  } else {
+    let embedUrl = null;
+    if (input.includes("pornhub.com") && input.includes("viewkey=")) {
+      const match = input.match(/viewkey=([a-zA-Z0-9]+)/);
+      if (match) {
+        embedUrl = `https://www.pornhub.com/embed/${match[1]}`;
+      }
+    }
+
+    if (embedUrl) {
+      const iframe = document.createElement("iframe");
+      iframe.src = embedUrl;
+      iframe.allowFullscreen = true;
+      iframe.setAttribute("allow", "autoplay; fullscreen");
+      container.appendChild(iframe);
+    } else {
+      container.innerHTML = `
+        <div class="player-placeholder">
+          Please paste the full &lt;iframe&gt; embed code
+        </div>`;
+    }
+  }
+}
+
+// ========== SAVE / LOAD ==========
+
+function getSavedVideos() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveVideos(videos) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+  renderSavedList();
+}
+
+function saveCurrentVideo() {
+  const code = document.getElementById("embedInput").value.trim();
+  if (!code || !code.toLowerCase().includes("<iframe")) {
+    alert("Load a video with a full iframe embed code first, then click Save.");
     return;
   }
 
-  // Case 2: try to convert common tube URLs into embeds
-  let embedUrl = null;
+  const title = prompt("Give this video a name:", "Saved Video " + (getSavedVideos().length + 1));
+  if (title === null) return; // user cancelled
 
-  // Pornhub
-  if (input.includes('pornhub.com') && input.includes('viewkey=')) {
-    const key = input.match(/viewkey=([a-zA-Z0-9]+)/)?.[1];
-    if (key) embedUrl = `https://www.pornhub.com/embed/${key}`;
-  }
-  // Generic fallback
-  else {
-    embedUrl = input;
+  const videos = getSavedVideos();
+  videos.unshift({
+    id: Date.now(),
+    title: title.trim() || "Untitled",
+    code: code
+  });
+
+  saveVideos(videos);
+  alert("Video saved!");
+}
+
+function deleteVideo(id) {
+  if (!confirm("Delete this saved video?")) return;
+  const videos = getSavedVideos().filter(v => v.id !== id);
+  saveVideos(videos);
+}
+
+function clearAll() {
+  if (!confirm("Delete ALL saved videos?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  renderSavedList();
+}
+
+function renderSavedList() {
+  const list = document.getElementById("savedList");
+  const noMsg = document.getElementById("noSavedMsg");
+  const videos = getSavedVideos();
+
+  list.innerHTML = "";
+
+  if (videos.length === 0) {
+    noMsg.style.display = "block";
+    return;
   }
 
-  if (embedUrl) {
-    const iframe = document.createElement('iframe');
-    iframe.src = embedUrl;
-    iframe.allowFullscreen = true;
-    iframe.allow = 'autoplay; fullscreen';
-    container.appendChild(iframe);
-  } else {
-    container.innerHTML = `
-      <div class="player-placeholder">
-        Could not create embed from that URL
+  noMsg.style.display = "none";
+
+  videos.forEach(video => {
+    const item = document.createElement("div");
+    item.className = "saved-item";
+    item.innerHTML = `
+      <div class="title">${escapeHtml(video.title)}</div>
+      <div class="actions">
+        <button class="btn-play" onclick="playSaved(${video.id})">Play</button>
+        <button class="btn-delete" onclick="deleteVideo(${video.id})">Delete</button>
       </div>
     `;
+    list.appendChild(item);
+  });
+}
+
+function playSaved(id) {
+  const video = getSavedVideos().find(v => v.id === id);
+  if (video) {
+    document.getElementById("embedInput").value = video.code;
+    loadEmbed(video.code);
+    // Scroll to player
+    document.getElementById("player-container").scrollIntoView({ behavior: "smooth" });
   }
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
 }
 
 // Event listeners
-document.getElementById('searchForm').addEventListener('submit', doSearch);
-document.getElementById('openNewTab').addEventListener('click', openInNewTab);
-document.getElementById('loadEmbedBtn').addEventListener('click', loadEmbed);
+document.getElementById("searchForm").addEventListener("submit", doSearch);
+document.getElementById("openNewTab").addEventListener("click", openInNewTab);
+document.getElementById("forceOpen").addEventListener("click", forceOpen);
+document.getElementById("loadEmbedBtn").addEventListener("click", () => loadEmbed());
+document.getElementById("saveBtn").addEventListener("click", saveCurrentVideo);
+document.getElementById("clearAllBtn").addEventListener("click", clearAll);
 
-document.getElementById('embedInput').addEventListener('keydown', (e) => {
-  if (e.key === 'Enter') loadEmbed();
+document.getElementById("embedInput").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") loadEmbed();
 });
+
+// Load saved videos when page opens
+renderSavedList();
